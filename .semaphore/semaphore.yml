@@ -15,7 +15,7 @@ global_job_config:
       - sem-version ruby $RUBY_VERSION -f
       - cache restore gems-$RUBY_VERSION-$(checksum Gemfile.lock)
       - bundle config set path 'vendor/bundle'
-      - bundle install -j 4
+      - bundle install
       - cache store gems-$RUBY_VERSION-$(checksum Gemfile.lock) vendor/bundle
 
 blocks:
